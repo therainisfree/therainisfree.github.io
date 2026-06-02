@@ -3,81 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <meta name="description" content="Johnathan Truong">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2b2b2b" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:title" content="Johnathan Truong">
+  <meta property="og:description" content="Personal website">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://johnathantruong.com">
+
+  <title>Johnathan Truong</title>
   <style>
-    /* Prevent body and html from scrolling */
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%; 
-      overflow: hidden;
-    }
-
-    .content-wrapper {
-      height: 100dvh; /* Ensure full height in both portrait and landscape */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      box-sizing: border-box;
-      transition: height 0.2s; /* Smooth transition on orientation change */
-    }
-
-    .subtitle {
-      text-align: center;
-    }
-
-    a {
-      color: grey;
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: royalblue;
+    :root {
+      color-scheme: light dark;
+      --background: #ffffff;
+      --foreground: #777777;
+      --hover: royalblue;
     }
 
     @media (prefers-color-scheme: dark) {
-      body {
-        background-color: #2b2b2b;
-        color: #fff;
+      :root {
+        --background: #2b2b2b;
+        --foreground: #ffffff;
+        --hover: #b3d4fc;
       }
+    }
 
-      .subtitle {
-        color: #fff;
-      }
+    * {
+      box-sizing: border-box;
+    }
 
-      a {
-        color: #fff;
-      }
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      overflow: hidden;
+    }
 
-      a:hover {
-        color: #b3d4fc;
-      }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: var(--background);
+      color: var(--foreground);
+    }
+
+    a {
+      color: inherit;
+      line-height: 0;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: var(--hover);
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 0.5rem;
+    }
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      display: block;
     }
   </style>
-  <title>Johnathan Truong</title>
 </head>
 <body>
-  <div class="content-wrapper" id="content-wrapper">
-<a href="mailto:hello@johnathantruong.com" class="subtitle">
-  <span class="icon">
-    <i class="fa-regular fa-envelope"></i>
-  </span>
-    </a>
-  </div>
-
-  <script>
-    // Adjust content height on orientation change or resize
-    function adjustHeight() {
-      const wrapper = document.getElementById('content-wrapper');
-      wrapper.style.height = `${window.innerHeight}px`;
-    }
-
-    // Run on load and on resize
-    window.addEventListener('load', adjustHeight);
-    window.addEventListener('resize', adjustHeight);
-  </script>
+  <a href="mailto:hello@johnathantruong.com" aria-label="Email Johnathan Truong">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16v12H4z"></path>
+      <path d="m4 7 8 6 8-6"></path>
+    </svg>
+  </a>
 </body>
 </html>
