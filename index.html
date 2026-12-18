@@ -40,7 +40,7 @@
       object-fit: cover;
       object-position: 59% 62%;
     }
-    .sailboat, .motion-toggle, .motion-label { display: none; }
+    .sailboat { display: none; }
     /* Keep the boat attached to the painted water as the artwork crops. */
     @supports (width: 1cqw) {
       .scene-frame { container-type: size; }
@@ -53,33 +53,6 @@
         transform: translate(-59%, -62%);
       }
       .scene img { object-fit: fill; }
-      .motion-toggle {
-        display: block;
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: 0;
-        clip-path: inset(50%);
-        overflow: hidden;
-      }
-      .motion-label {
-        display: flex;
-        align-items: center;
-        min-height: 36px;
-        position: absolute;
-        right: clamp(1rem, 3vw, 2rem);
-        bottom: clamp(1rem, 3vw, 2rem);
-        padding: .3rem .65rem;
-        background: #f3e9dedd;
-        border-radius: 2px;
-        color: #26352f;
-        font-size: .74rem;
-        cursor: pointer;
-      }
-      .motion-toggle:focus-visible + .motion-label { outline: 2px solid #26352f; outline-offset: 3px; }
-      .motion-toggle:checked ~ .scene-frame .sailboat { animation-play-state: paused; }
-      .motion-toggle:checked + .motion-label { text-decoration: underline; }
       .sailboat {
         display: block;
         position: absolute;
@@ -138,7 +111,6 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .sailboat { left: 82%; top: 81%; opacity: .9; transform: translate(-50%, -85%) scale(.79); animation: none; }
-        .motion-toggle, .motion-label { display: none; }
       }
     }
     .landscape::before {
@@ -200,8 +172,6 @@
 </head>
 <body>
   <main class="landscape">
-    <input class="motion-toggle" type="checkbox" id="pause-motion">
-    <label class="motion-label" for="pause-motion">Pause motion</label>
     <div class="scene-frame" aria-hidden="true">
       <div class="scene">
         <img src="assets/golden-gate.webp" width="1536" height="1024" alt="" fetchpriority="high">
