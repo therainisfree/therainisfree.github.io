@@ -26,15 +26,120 @@
       align-items: flex-start;
       padding: clamp(3rem, 9vh, 8rem) clamp(1.5rem, 7vw, 8rem) clamp(16rem, 48vh, 42rem);
     }
-    .landscape > img {
+    .scene-frame, .scene {
       position: absolute;
-      z-index: -2;
+      inset: 0;
+      pointer-events: none;
+    }
+    .scene-frame { z-index: -2; }
+    .scene img {
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: 59% 62%;
-      pointer-events: none;
+    }
+    .sailboat, .motion-toggle, .motion-label { display: none; }
+    /* Keep the boat attached to the painted water as the artwork crops. */
+    @supports (width: 1cqw) {
+      .scene-frame { container-type: size; }
+      .scene {
+        inset: auto;
+        left: 59%;
+        top: 62%;
+        width: max(100cqw, 150cqh);
+        aspect-ratio: 3 / 2;
+        transform: translate(-59%, -62%);
+      }
+      .scene img { object-fit: fill; }
+      .motion-toggle {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: 0;
+        clip-path: inset(50%);
+        overflow: hidden;
+      }
+      .motion-label {
+        display: flex;
+        align-items: center;
+        min-height: 36px;
+        position: absolute;
+        right: clamp(1rem, 3vw, 2rem);
+        bottom: clamp(1rem, 3vw, 2rem);
+        padding: .3rem .65rem;
+        background: #f3e9dedd;
+        border-radius: 2px;
+        color: #26352f;
+        font-size: .74rem;
+        cursor: pointer;
+      }
+      .motion-toggle:focus-visible + .motion-label { outline: 2px solid #26352f; outline-offset: 3px; }
+      .motion-toggle:checked ~ .scene-frame .sailboat { animation-play-state: paused; }
+      .motion-toggle:checked + .motion-label { text-decoration: underline; }
+      .sailboat {
+        display: block;
+        position: absolute;
+        width: 1.5%;
+        aspect-ratio: 1;
+        left: 88%;
+        top: 90%;
+        transform: translate(-50%, -85%);
+        animation: sail 48s linear -10s infinite;
+      }
+      .sailboat::before {
+        content: "";
+        position: absolute;
+        inset: 5% 40% 25% 4%;
+        background: #f6e6ce;
+        clip-path: polygon(97% 0, 100% 100%, 0 100%);
+      }
+      .sailboat::after {
+        content: "";
+        position: absolute;
+        inset: 77% 4% 9%;
+        background: #5b5149;
+        clip-path: polygon(0 0, 100% 0, 83% 100%, 17% 100%);
+      }
+      .sailboat .jib {
+        position: absolute;
+        inset: 25% 8% 25% 63%;
+        background: #d8c3a9;
+        clip-path: polygon(0 0, 100% 100%, 0 100%);
+      }
+      .sailboat .mast {
+        position: absolute;
+        left: 59%;
+        top: 3%;
+        bottom: 17%;
+        width: 4%;
+        background: #796b5b;
+      }
+      .sailboat .wake {
+        position: absolute;
+        left: 32%;
+        top: 91%;
+        width: 145%;
+        height: 9%;
+        background: linear-gradient(90deg, #e9e4cc99, transparent);
+        transform: rotate(12deg);
+        transform-origin: left center;
+        border-radius: 50%;
+      }
+      @keyframes sail {
+        0% { left: 89%; top: 91%; opacity: 0; transform: translate(-50%, -85%) scale(1); }
+        8% { opacity: .95; }
+        50% { left: 82%; top: 81%; opacity: .95; transform: translate(-50%, -85%) scale(.79); }
+        84% { left: 76%; top: 72.5%; opacity: .9; transform: translate(-50%, -85%) scale(.55); }
+        94%, 100% { left: 74.5%; top: 70.5%; opacity: 0; transform: translate(-50%, -85%) scale(.44); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sailboat { left: 82%; top: 81%; opacity: .9; transform: translate(-50%, -85%) scale(.79); animation: none; }
+        .motion-toggle, .motion-label { display: none; }
+      }
     }
     .landscape::before {
       content: "";
@@ -74,10 +179,19 @@
         padding: clamp(2rem, 7vh, 4rem) clamp(1.5rem, 6vw, 3rem) max(19rem, 44svh);
         min-height: 100svh;
       }
-      .landscape > img { object-position: 64% 55%; }
+      .scene img { object-position: 82% 55%; }
+      @supports (width: 1cqw) {
+        .scene { left: 82%; top: 55%; transform: translate(-82%, -55%); }
+      }
       .landscape::before { background: linear-gradient(180deg, rgba(248,237,223,.54), rgba(248,237,223,.30) 32%, transparent 58%); }
       h1 { font-size: clamp(2.55rem, 9vw, 3.55rem); margin-bottom: 1rem; }
       .bio { max-width: 25rem; margin-bottom: .8rem; }
+    }
+    @media (min-width: 701px) and (max-width: 1050px) and (orientation: portrait) {
+      .scene img { object-position: 77% 62%; }
+      @supports (width: 1cqw) {
+        .scene { left: 77%; top: 62%; transform: translate(-77%, -62%); }
+      }
     }
     @media (max-height: 420px) and (min-width: 701px) {
       .landscape { padding-top: 2rem; padding-bottom: 12rem; }
@@ -86,7 +200,16 @@
 </head>
 <body>
   <main class="landscape">
-    <img src="assets/golden-gate.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    <input class="motion-toggle" type="checkbox" id="pause-motion">
+    <label class="motion-label" for="pause-motion">Pause motion</label>
+    <div class="scene-frame" aria-hidden="true">
+      <div class="scene">
+        <img src="assets/golden-gate.webp" width="1536" height="1024" alt="" fetchpriority="high">
+        <div class="sailboat">
+          <span class="wake"></span><span class="jib"></span><span class="mast"></span>
+        </div>
+      </div>
+    </div>
     <div class="intro">
       <h1>Johnathan Truong</h1>
       <p class="bio">I started my career in accounting and finance. These days, I lead technology and innovation at Attivo Partners, working on AI, automation, and better tools for finance teams.</p>
