@@ -1,100 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Johnathan Truong">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#2b2b2b" media="(prefers-color-scheme: dark)">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Johnathan Truong. Accounting, finance, and technology.">
+  <meta name="theme-color" content="#f3e9df">
+  <link rel="canonical" href="https://johnathantruong.com/">
   <meta property="og:title" content="Johnathan Truong">
-  <meta property="og:description" content="Personal website">
+  <meta property="og:description" content="Accounting, finance, and technology.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://johnathantruong.com">
-
+  <meta property="og:url" content="https://johnathantruong.com/">
   <title>Johnathan Truong</title>
   <style>
-    :root {
-      color-scheme: light dark;
-      --background: #ffffff;
-      --foreground: #777777;
-      --hover: royalblue;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #2b2b2b;
-        --foreground: #ffffff;
-        --hover: #b3d4fc;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      min-height: 100%;
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html { background: #f3e9df; color: #26352f; }
+    body { margin: 0; font: 400 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .landscape {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      isolation: isolate;
       overflow: hidden;
-    }
-
-    body {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      background: var(--background);
-      color: var(--foreground);
-    }
-
-    .contact {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
+      align-items: flex-start;
+      padding: clamp(3rem, 9vh, 8rem) clamp(1.5rem, 7vw, 8rem) clamp(16rem, 48vh, 42rem);
     }
-
-    .contact-row {
-      font: 400 0.95rem/1.2 system-ui, sans-serif;
-      letter-spacing: 0.02em;
-      text-transform: lowercase;
+    .landscape > img {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 59% 62%;
+      pointer-events: none;
     }
-
-    a {
-      color: inherit;
-      line-height: 0;
-      text-decoration: none;
-      transition: color 0.2s ease;
+    .landscape::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(155deg, rgba(248,237,223,.34) 0%, rgba(248,237,223,.12) 35%, transparent 58%);
+      pointer-events: none;
     }
-
-    a:hover,
-    a:focus-visible {
-      color: var(--hover);
+    .intro { width: min(100%, 31rem); }
+    h1 {
+      font: 400 clamp(2.6rem, 5vw, 4.75rem)/1.03 Georgia, "Times New Roman", serif;
+      margin: 0 0 1.35rem;
+      letter-spacing: -.045em;
+      text-wrap: balance;
     }
-
-    a:focus-visible {
-      outline: 2px solid currentColor;
-      outline-offset: 0.5rem;
+    .bio {
+      max-width: 29rem;
+      margin: 0 0 1.3rem;
+      font-size: clamp(.98rem, 1.3vw, 1.085rem);
+      line-height: 1.65;
+      text-wrap: pretty;
     }
-
-    svg {
-      width: 1.5rem;
-      height: 1.5rem;
-      display: block;
+    .email {
+      display: inline-block;
+      padding-block: .45rem;
+      color: #673426;
+      font-size: .94rem;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .23em;
+      overflow-wrap: anywhere;
+    }
+    .email:hover { color: #3e2118; text-decoration-thickness: 2px; }
+    .email:focus-visible { outline: 2px solid #673426; outline-offset: 4px; }
+    @media (max-width: 700px) {
+      .landscape {
+        padding: clamp(2rem, 7vh, 4rem) clamp(1.5rem, 6vw, 3rem) max(19rem, 44svh);
+        min-height: 100svh;
+      }
+      .landscape > img { object-position: 64% 55%; }
+      .landscape::before { background: linear-gradient(180deg, rgba(248,237,223,.54), rgba(248,237,223,.30) 32%, transparent 58%); }
+      h1 { font-size: clamp(2.55rem, 9vw, 3.55rem); margin-bottom: 1rem; }
+      .bio { max-width: 25rem; margin-bottom: .8rem; }
+    }
+    @media (max-height: 420px) and (min-width: 701px) {
+      .landscape { padding-top: 2rem; padding-bottom: 12rem; }
     }
   </style>
 </head>
 <body>
-  <div class="contact" aria-label="Email contact">
-    <div class="contact-row">email me</div>
-    <a href="mailto:hello@johnathantruong.com" aria-label="Email Johnathan Truong">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 6h16v12H4z"></path>
-        <path d="m4 7 8 6 8-6"></path>
-      </svg>
-    </a>
-  </div>
+  <main class="landscape">
+    <img src="assets/golden-gate.webp" width="1536" height="1024" alt="" fetchpriority="high">
+    <div class="intro">
+      <h1>Johnathan Truong</h1>
+      <p class="bio">I started my career in accounting and finance. These days, I lead technology and innovation at Attivo Partners, working on AI, automation, and better tools for finance teams.</p>
+      <a class="email" href="mailto:hello@johnathantruong.com">hello@johnathantruong.com</a>
+    </div>
+  </main>
 </body>
 </html>
